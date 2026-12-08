@@ -1,620 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LOINC-RSNA放射学指南中文介绍</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOINC/RSNA 影像检查术语｜中文导读与院内映射指南</title>
+<meta name="description" content="了解 LOINC/RSNA 影像检查术语：核对官方编码、区分影像检查属性，并按证据完成院内项目映射。">
+<link rel="canonical" href="https://rimag-web-loinc.pages.dev/">
+<style>:root{color-scheme:light;--ink:#102438;--muted:#425973;--accent:#005c61;--line:#d8e3e8;--paper:#f5f8fa;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.72 system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}h1,h2,h3,p{margin:0}p+p,li+li{margin-top:.45rem}a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#003c41}a:focus-visible,summary:focus-visible{outline:3px solid #bb5800;outline-offset:3px;border-radius:3px}code{font-family:ui-monospace,monospace;color:#114950;font-size:.95em}small{font-size:.88em}.wrap{width:min(1080px,calc(100% - 2.5rem));margin-inline:auto}.skip{position:absolute;left:.8rem;top:-6rem;padding:.7rem;background:#fff;z-index:3}.skip:focus{top:.8rem}.mast{background:#103043;color:white;padding:2.9rem 0 3rem}.mast a{color:#c9f5e7}.mast a:hover{color:#fff}.eyebrow{font-size:.82rem;font-weight:700;letter-spacing:.1em;color:#b5e5da;margin:1rem 0 .35rem}.mast h1{font-size:clamp(2rem,5.5vw,4.1rem);line-height:1.12;letter-spacing:-.035em;max-width:940px}.sub{color:#e1edf2;max-width:760px;margin:1rem 0 1.4rem}.meta{display:flex;flex-wrap:wrap;gap:.55rem;list-style:none;padding:0;margin:0}.meta li{margin:0;border:1px solid #7492a3;border-radius:30px;padding:.28rem .7rem;font-size:.84rem;color:#f0f7fb}
+.nav{background:white;border-bottom:1px solid var(--line)}.nav ul{margin:0;padding:.65rem 0;list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1.25rem}.nav li{margin:0}.nav a{display:inline-block;padding:.3rem 0;font-size:.91rem;font-weight:650}main{padding:1rem 0 2.6rem}section{padding:2rem 0;border-bottom:1px solid var(--line);scroll-margin-top:1rem}.k{font-size:.81rem;font-weight:750;letter-spacing:.12em;color:var(--accent);margin-bottom:.27rem}h2{font-size:clamp(1.55rem,3.3vw,2.2rem);line-height:1.28;margin-bottom:.85rem}h3{line-height:1.4;font-size:1.12rem;margin-bottom:.4rem}main p{max-width:78ch}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.note,.step{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;min-width:0}.card{overflow-wrap:anywhere}.label{color:var(--muted);font-size:.875rem}.note{border-left:4px solid #0a7275;margin-top:1rem}.note h3{margin-bottom:.35rem}.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.3rem;margin-bottom:.7rem}.badge{font-size:.8rem;font-weight:700;background:#ddf3e9;color:#0e5347;border-radius:20px;padding:.08rem .55rem}.en{font-size:.9rem;color:var(--muted);margin-bottom:.5rem}.flow{padding:0;margin:1rem 0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}.flow li{margin:0}.step b{display:block;color:var(--accent)}.rule{display:grid;gap:.75rem;margin:1rem 0}.rule div{background:white;border:1px solid var(--line);border-radius:9px;padding:.75rem .9rem}.rule dt{font-weight:750}.rule dd{margin:.1rem 0 0}.source-list{padding-left:1.25rem}.notice{font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}.back{background:white;padding:1.5rem 0}.back p+p{margin-top:.55rem}summary{cursor:pointer;font-weight:700;color:var(--accent)}summary+p{margin-top:.6rem}
+@media(max-width:780px){.grid,.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.wrap{width:calc(100% - 2rem)}.mast{padding:1.5rem 0 1.8rem}.grid,.grid.two,.flow{grid-template-columns:1fr}.nav ul{gap:.15rem 1.05rem}section{padding:1.5rem 0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
 </head>
 <body>
-    <header id="header">
-        <div class="container">
-            <h1>LOINC-RSNA放射学指南</h1>
-            <p class="subtitle">放射学检查订单和结果的统一术语标准</p>
-        </div>
-    </header>
-
-    <nav id="main-nav">
-        <div class="container">
-            <div class="nav-toggle" id="nav-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#overview" class="nav-link">项目概述</a></li>
-                <li><a href="#concepts" class="nav-link">基本概念</a></li>
-                <li><a href="#model" class="nav-link">统一模型</a></li>
-                <li><a href="#codes" class="nav-link">代码示例</a></li>
-                <li><a href="#history" class="nav-link">历史背景</a></li>
-                <li><a href="#applications" class="nav-link">应用场景</a></li>
-                <li><a href="#challenges" class="nav-link">挑战与解决</a></li>
-                <li><a href="#figures" class="nav-link">参考图表</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <main>
-        <section id="overview" class="section">
-            <div class="container">
-                <h2 class="section-title">项目概述</h2>
-                <div class="section-content">
-                    <div class="content-grid">
-                        <div class="text-content">
-                            <p>LOINC-RSNA放射学指南(LOINC/RSNA Radiology Playbook)是一个重要的国际标准化术语系统，由美国Regenstrief研究所和北美放射学会(RSNA)通过多年合作开发而成。该项目得到了美国国家生物医学成像和生物工程研究所(NIBIB)的资助支持，旨在为放射学检查的订单和结果提供通用的术语标准。</p>
-                            <p>这一统一术语系统解决了当前医疗机构在放射学领域面临的一个核心问题：尽管DICOM标准已在医院广泛应用并解决了医学图像存储和交换的结构问题，但每个放射科设施通常仍使用自己的命名法来标识所执行的成像程序。这种缺乏标准化的状况增加了数据交换和整合的难度，阻碍了健康信息交换中的图像和报告集成、辐射剂量基准测试、跨站点潜在可避免重复检查警报的开发，以及将成像信息用于研究等工作。</p>
-                            <p>LOINC-RSNA放射学指南通过提供统一的信息模型、术语和单一的治理流程，为放射学订单和结果术语创建了一个普遍适用的标准，大大促进了医疗信息的互操作性。</p>
-                        </div>
-                        <div class="image-content">
-                            <figure>
-                                <img src="radlex_playbook.png" alt="RadLex Playbook系列概览" class="section-image">
-                                <figcaption>RadLex Playbook系列概览</figcaption>
-                            </figure>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="concepts" class="section">
-            <div class="container">
-                <h2 class="section-title">基本概念与术语</h2>
-                <div class="section-content">
-                    <div class="content-grid">
-                        <div class="text-content">
-                            <h3 class="subsection-title">核心术语定义</h3>
-                            <div class="term-list">
-                                <div class="term-item">
-                                    <h4>LOINC</h4>
-                                    <p>Logical Observation Identifiers, Names, and Codes，一种国际通用的医疗观察和测量标准化术语，由Regenstrief研究所维护，目前已在全球170多个国家使用。</p>
-                                </div>
-                                <div class="term-item">
-                                    <h4>RadLex</h4>
-                                    <p>RSNA开发的放射学术语词典，包含超过75,000个术语，专门用于索引和检索放射学信息资源，特别是与放射学报告相关的临床内容。</p>
-                                </div>
-                                <div class="term-item">
-                                    <h4>RadLex Playbook</h4>
-                                    <p>RSNA开发的标准系统，用于基于定义成像检查的元素来命名放射学程序。</p>
-                                </div>
-                                <div class="term-item">
-                                    <h4>RPID</h4>
-                                    <p>RadLex Playbook Identifier，RadLex Playbook中每个放射学程序的唯一标识码。</p>
-                                </div>
-                                <div class="term-item">
-                                    <h4>统一模型</h4>
-                                    <p>LOINC和RSNA联合开发的放射学术语模型，结合了两个系统的优点，为放射学程序名称提供标准化的结构和命名规则。</p>
-                                </div>
-                            </div>
-
-                            <h3 class="subsection-title">项目主要目标</h3>
-                            <ol class="goal-list">
-                                <li>开发放射学程序名称的统一模型，使属性以可扩展的值集表示</li>
-                                <li>将现有LOINC程序代码转换为统一模型表示</li>
-                                <li>创建统一模型中使用的所有属性值与RadLex中等效概念的映射</li>
-                                <li>创建RadLex Core Playbook中现有程序代码与LOINC中相应代码的映射</li>
-                                <li>开发统一术语管理的单一集成治理流程</li>
-                                <li>公开分发术语制品</li>
-                            </ol>
-                        </div>
-                        <div class="image-content">
-                            <figure>
-                                <img src="radlex_procedures.png" alt="RadLex放射学程序标准化流程图" class="section-image">
-                                <figcaption>RadLex放射学程序标准化流程图</figcaption>
-                            </figure>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="model" class="section">
-            <div class="container">
-                <h2 class="section-title">统一模型结构</h2>
-                <div class="section-content">
-                    <p class="section-intro">LOINC-RSNA统一模型采用了一种结构化的方法来描述放射学程序，包含多个核心属性及其子属性。这些属性作为构建块，用于构造几种类型的标准名称，包括完全指定的名称、长名称和短名称。</p>
-                    
-                    <h3 class="subsection-title">核心属性</h3>
-                    <div class="attributes-container">
-                        <div class="attribute-card">
-                            <h4>模态 (Modality)</h4>
-                            <p>用于表示获取成像信息的设备，主要由DICOM模态代码的两个字母子集组成（如CT、MR、XR等），可包含模态子类型(如CT.angio表示血管造影CT)。</p>
-                        </div>
-                        
-                        <div class="attribute-card">
-                            <h4>解剖位置 (Anatomic Location)</h4>
-                            <p>指定被成像的身体部位或区域，包含两个子属性：</p>
-                            <ul>
-                                <li><strong>区域成像(Region Imaged)</strong>: 粗粒度描述被成像的区域</li>
-                                <li><strong>成像焦点(Imaging Focus)</strong>: 更细粒度描述成像的特定目标结构</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="attribute-card">
-                            <h4>视图 (View)</h4>
-                            <p>指示患者在图像中的方向，可能反映患者位置和X射线束方向的组合，包含可选子属性：</p>
-                            <ul>
-                                <li><strong>聚合(Aggregation)</strong>: 描述所执行成像的程度</li>
-                                <li><strong>视图类型(View Type)</strong>: 命名特定视图，如侧位或俯卧位</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="attribute-card">
-                            <h4>时序 (Timing)</h4>
-                            <p>表示相对于某个事件的时间关系，用于描述在特定时间点或间隔进行的成像。</p>
-                        </div>
-                        
-                        <div class="attribute-card">
-                            <h4>操作 (Maneuver)</h4>
-                            <p>表示为获取特定图像而执行的患者移动或其他动作，例如屏气、瓦氏操作等。</p>
-                        </div>
-                        
-                        <div class="attribute-card">
-                            <h4>药物 (Pharmaceutical)</h4>
-                            <p>表示在成像过程中使用的对比剂或其他药物，包括给药途径、剂量、时间等信息。</p>
-                        </div>
-                        
-                        <div class="attribute-card">
-                            <h4>检查原因 (Reason for Exam)</h4>
-                            <p>表示进行检查的医学原因或临床指征，帮助区分具有相同技术但不同临床目的的检查。</p>
-                        </div>
-                        
-                        <div class="attribute-card">
-                            <h4>引导 (Guidance)</h4>
-                            <p>用于描述图像引导程序，包含执行的过程类型和目标物体。</p>
-                        </div>
-                        
-                        <div class="attribute-card">
-                            <h4>主体 (Subject)</h4>
-                            <p>指定检查的对象，例如胎儿或妊娠，用于区分针对不同受试者的检查。</p>
-                        </div>
-                    </div>
-                    
-                    <h3 class="subsection-title">语法和操作符</h3>
-                    <div class="operators-table-container">
-                        <table class="operators-table">
-                            <thead>
-                                <tr>
-                                    <th>操作符</th>
-                                    <th>用法</th>
-                                    <th>示例</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="operator">.</td>
-                                    <td>用于指定属性或属性组件的细化</td>
-                                    <td>CT.angio (血管造影CT)</td>
-                                </tr>
-                                <tr>
-                                    <td class="operator">+</td>
-                                    <td>用于组合原子，具有AND语义</td>
-                                    <td>Chest + Abdomen (胸部和腹部)</td>
-                                </tr>
-                                <tr>
-                                    <td class="operator">&gt;</td>
-                                    <td>分隔区域成像和解剖焦点</td>
-                                    <td>Abdomen > Liver (腹部的肝脏)</td>
-                                </tr>
-                                <tr>
-                                    <td class="operator">&</td>
-                                    <td>分隔多个区域中成像多个解剖位置</td>
-                                    <td>Chest>Heart & Abdomen>Liver</td>
-                                </tr>
-                                <tr>
-                                    <td class="operator">^</td>
-                                    <td>分隔操作属性与视图属性</td>
-                                    <td>Valsalva maneuver ^ PA (瓦氏操作后的PA位)</td>
-                                </tr>
-                                <tr>
-                                    <td class="operator">()</td>
-                                    <td>指示操作仅适用于视图值的子集</td>
-                                    <td>Inspiration ^ (PA)</td>
-                                </tr>
-                                <tr>
-                                    <td class="operator">&&</td>
-                                    <td>指示并行性</td>
-                                    <td>W contrast && WO contrast</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p class="operator-priority">操作符优先级从高到低：<strong>"."</strong>, <strong>"+"</strong>, <strong>"&gt;"</strong>, <strong>"&"</strong>, <strong>"^"</strong>, <strong>"()"</strong>, <strong>"&&"</strong>。</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="codes" class="section">
-            <div class="container">
-                <h2 class="section-title">代码体系与示例</h2>
-                <div class="section-content">
-                    <p class="section-intro">LOINC-RSNA放射学指南使用LOINC代码作为程序的主要标识符，并将这些代码与RadLex术语中的概念链接起来，从而实现术语的统一。</p>
-                    
-                    <div class="code-examples">
-                        <div class="code-example">
-                            <div class="code-header">
-                                <h3>CT头部扫描</h3>
-                                <span class="loinc-code">LOINC 24725-4</span>
-                            </div>
-                            <div class="code-body">
-                                <p class="code-name">CT Head WO contrast</p>
-                                <div class="code-attributes">
-                                    <div class="attribute"><span>模态</span><span>CT</span></div>
-                                    <div class="attribute"><span>解剖位置</span><span>Head (头部)</span></div>
-                                    <div class="attribute"><span>药物</span><span>WO (Without) contrast (无对比剂)</span></div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="code-example">
-                            <div class="code-header">
-                                <h3>MRI腹部扫描</h3>
-                                <span class="loinc-code">LOINC 24621-5</span>
-                            </div>
-                            <div class="code-body">
-                                <p class="code-name">MRI Abdomen W contrast IV</p>
-                                <div class="code-attributes">
-                                    <div class="attribute"><span>模态</span><span>MR</span></div>
-                                    <div class="attribute"><span>解剖位置</span><span>Abdomen (腹部)</span></div>
-                                    <div class="attribute"><span>药物</span><span>W (With) contrast IV (静脉对比剂)</span></div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="code-example">
-                            <div class="code-header">
-                                <h3>胸部X光</h3>
-                                <span class="loinc-code">LOINC 36643-5</span>
-                            </div>
-                            <div class="code-body">
-                                <p class="code-name">XR Chest PA and Lateral</p>
-                                <div class="code-attributes">
-                                    <div class="attribute"><span>模态</span><span>XR</span></div>
-                                    <div class="attribute"><span>解剖位置</span><span>Chest (胸部)</span></div>
-                                    <div class="attribute"><span>视图</span><span>PA and Lateral (后前位和侧位)</span></div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="code-example">
-                            <div class="code-header">
-                                <h3>多区域解剖位置示例</h3>
-                                <span class="loinc-code">LOINC 30654-1</span>
-                            </div>
-                            <div class="code-body">
-                                <p class="code-name">MRA Chest & Abdomen W contrast IV</p>
-                                <div class="code-attributes">
-                                    <div class="attribute"><span>模态</span><span>MR.angio (MRA)</span></div>
-                                    <div class="attribute"><span>解剖位置</span><span>Chest + Abdomen (胸部和腹部)</span></div>
-                                    <div class="attribute"><span>药物</span><span>W contrast IV (静脉对比剂)</span></div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="code-example">
-                            <div class="code-header">
-                                <h3>特定解剖焦点示例</h3>
-                                <span class="loinc-code">LOINC 30621-0</span>
-                            </div>
-                            <div class="code-body">
-                                <p class="code-name">CT Abdomen>Liver WO and W contrast IV</p>
-                                <div class="code-attributes">
-                                    <div class="attribute"><span>模态</span><span>CT</span></div>
-                                    <div class="attribute"><span>解剖位置</span><span>Abdomen > Liver (腹部的肝脏)</span></div>
-                                    <div class="attribute"><span>药物</span><span>WO and W contrast IV (无对比剂和静脉对比剂)</span></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="history" class="section">
-            <div class="container">
-                <h2 class="section-title">历史发展与背景</h2>
-                <div class="section-content">
-                    <div class="timeline">
-                        <div class="timeline-phase">
-                            <h3 class="phase-title">独立发展阶段</h3>
-                            <div class="timeline-event">
-                                <div class="event-year">2000年</div>
-                                <div class="event-content">
-                                    <h4>LOINC放射学内容</h4>
-                                    <p>LOINC于2000年发布的版本1.0O中首次包含放射学程序代码。LOINC采用了其通常的方法，通过分析操作系统中名称的模式和粒度水平来推导命名模型。</p>
-                                </div>
-                            </div>
-                            <div class="timeline-event">
-                                <div class="event-year">2005年</div>
-                                <div class="event-content">
-                                    <h4>RadLex项目启动</h4>
-                                    <p>RSNA启动RadLex项目，旨在创建一个全面的放射学术语词典，用于索引和检索放射学信息资源。</p>
-                                </div>
-                            </div>
-                            <div class="timeline-event">
-                                <div class="event-year">2011年</div>
-                                <div class="event-content">
-                                    <h4>RadLex Playbook开发</h4>
-                                    <p>RadLex Playbook作为RSNA RadLex项目的子委员会开始开发，目标是提供一个基于定义成像检查的元素的放射学程序标准命名系统。</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="timeline-phase">
-                            <h3 class="phase-title">统一合作阶段</h3>
-                            <div class="timeline-event">
-                                <div class="event-year">2013年</div>
-                                <div class="event-content">
-                                    <h4>合作协议达成</h4>
-                                    <p>Regenstrief研究所和RSNA达成协议，开始合作开发统一的放射学程序名称标准，将LOINC放射学内容和RadLex Playbook统一为一个集成术语。</p>
-                                </div>
-                            </div>
-                            <div class="timeline-event">
-                                <div class="event-year">2013-2015年</div>
-                                <div class="event-content">
-                                    <h4>第一阶段实施</h4>
-                                    <p>创建统一模型和治理流程，并为计算机断层扫描(CT)实现统一模型和映射，由NIBIB资助。</p>
-                                </div>
-                            </div>
-                            <div class="timeline-event">
-                                <div class="event-year">2016-2017年</div>
-                                <div class="event-content">
-                                    <h4>第二阶段实施</h4>
-                                    <p>将内容建模和映射工作扩展到所有其他放射成像模式和介入程序，基于第一阶段经验教训迭代改进统一模型。</p>
-                                </div>
-                            </div>
-                            <div class="timeline-event">
-                                <div class="event-year">2017年之后</div>
-                                <div class="event-content">
-                                    <h4>第三阶段实施</h4>
-                                    <p>将这项工作转变为两个组织的持续维护活动，确保术语的持续更新和改进。</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="applications" class="section">
-            <div class="container">
-                <h2 class="section-title">实际应用场景</h2>
-                <div class="section-content">
-                    <p class="section-intro">LOINC-RSNA放射学指南已在多个领域展示了其价值，以下是一些主要应用场景：</p>
-                    
-                    <div class="applications-grid">
-                        <div class="application-card">
-                            <h3>医疗机构放射学部门标准化</h3>
-                            <p>许多医疗机构使用LOINC-RSNA放射学指南来标准化其放射学部门的程序名称，这有助于：</p>
-                            <ul>
-                                <li>改善工作流程优化</li>
-                                <li>收费管理</li>
-                                <li>辐射剂量追踪</li>
-                                <li>企业集成</li>
-                                <li>图像交换</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="application-card">
-                            <h3>软件实施案例</h3>
-                            <p>一项研究报告了一个大型三级医疗中心使用软件工具"RadMatch"实施LOINC-RSNA放射学指南的经验。该工具使用Python和模糊字符串匹配算法来自动化实施过程，结果显示：</p>
-                            <ul>
-                                <li>86%的本地CT程序可以分配适当的LOINC编号</li>
-                                <li>75%的本地MR程序可以分配适当的LOINC编号</li>
-                                <li>少部分程序只能部分映射或无法映射</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="application-card">
-                            <h3>健康信息交换应用</h3>
-                            <p>LOINC-RSNA放射学指南在健康信息交换(HIE)中的应用使不同医疗机构能够：</p>
-                            <ul>
-                                <li>使用一致的术语和代码共享放射学信息</li>
-                                <li>减少误解并提高数据质量</li>
-                                <li>整合来自多个来源的放射学信息</li>
-                                <li>便于跨机构的临床决策支持系统开发</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="application-card">
-                            <h3>辐射剂量监测</h3>
-                            <p>通过标准化放射学程序名称，医疗机构可以更有效地：</p>
-                            <ul>
-                                <li>跟踪和比较不同检查的辐射剂量</li>
-                                <li>建立辐射基准</li>
-                                <li>开发跨站点警报系统，避免不必要的重复检查</li>
-                                <li>优化患者安全和辐射防护实践</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="application-card">
-                            <h3>科研应用</h3>
-                            <p>标准化术语促进了放射学研究数据的整合和分析：</p>
-                            <ul>
-                                <li>便于多中心研究数据的整合</li>
-                                <li>提高研究结果的可比性</li>
-                                <li>促进大数据分析和人工智能应用</li>
-                                <li>支持循证医学和临床决策支持系统的发展</li>
-                            </ul>
-                        </div>
-                    </div>
-                    
-                    <div class="image-container">
-                        <figure>
-                            <img src="imaging_workflow.png" alt="放射学AI成像工作流" class="section-image">
-                            <figcaption>放射学AI成像工作流</figcaption>
-                        </figure>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="challenges" class="section">
-            <div class="container">
-                <h2 class="section-title">挑战与解决方案</h2>
-                <div class="section-content">
-                    <p class="section-intro">在实施LOINC-RSNA放射学指南的过程中，医疗机构和系统开发者面临一系列挑战。以下是一些常见挑战及其解决方案：</p>
-                    
-                    <div class="challenges-container">
-                        <div class="challenge-card">
-                            <h3>术语差异</h3>
-                            <div class="challenge-content">
-                                <div class="challenge-desc">
-                                    <h4>挑战</h4>
-                                    <p>本地程序名称与LOINC-RSNA放射学指南中的标准化名称之间存在不一致。</p>
-                                </div>
-                                <div class="solution-desc">
-                                    <h4>解决方案</h4>
-                                    <ul>
-                                        <li>开发映射工具和同义词字典来帮助匹配本地术语与标准术语</li>
-                                        <li>使用自动化工具如RadMatch，结合模糊字符串匹配算法</li>
-                                        <li>由领域专家审查和验证映射结果</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="challenge-card">
-                            <h3>细节级别差异</h3>
-                            <div class="challenge-content">
-                                <div class="challenge-desc">
-                                    <h4>挑战</h4>
-                                    <p>本地程序名称可能比LOINC-RSNA放射学指南中的相应程序名称更具体或不太具体。</p>
-                                </div>
-                                <div class="solution-desc">
-                                    <h4>解决方案</h4>
-                                    <ul>
-                                        <li>根据具体情况逐个评估</li>
-                                        <li>对于更具体的本地术语，可以映射到适当的父级术语</li>
-                                        <li>对于不太具体的本地术语，可能需要结合多个LOINC代码</li>
-                                        <li>建立本地扩展规则，确保一致的映射实践</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="challenge-card">
-                            <h3>覆盖范围限制</h3>
-                            <div class="challenge-content">
-                                <div class="challenge-desc">
-                                    <h4>挑战</h4>
-                                    <p>LOINC-RSNA放射学指南可能缺少某些特定的放射学程序。</p>
-                                </div>
-                                <div class="solution-desc">
-                                    <h4>解决方案</h4>
-                                    <ul>
-                                        <li>向LOINC和RSNA提交新术语请求</li>
-                                        <li>创建临时本地映射，直到正式术语可用</li>
-                                        <li>参与社区反馈流程，帮助改进术语的覆盖范围</li>
-                                        <li>使用通用的"未指定"代码作为临时解决方案</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="challenge-card">
-                            <h3>系统集成和实施成本</h3>
-                            <div class="challenge-content">
-                                <div class="challenge-desc">
-                                    <h4>挑战</h4>
-                                    <p>将LOINC-RSNA放射学指南集成到现有系统需要大量资源和技术知识。</p>
-                                </div>
-                                <div class="solution-desc">
-                                    <h4>解决方案</h4>
-                                    <ul>
-                                        <li>分阶段实施，从最常用和最关键的程序开始</li>
-                                        <li>利用开源工具和社区资源</li>
-                                        <li>与供应商合作，确保系统支持标准术语</li>
-                                        <li>进行成本效益分析，突出长期收益</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="challenge-card">
-                            <h3>治理和维护</h3>
-                            <div class="challenge-content">
-                                <div class="challenge-desc">
-                                    <h4>挑战</h4>
-                                    <p>随着医学实践和技术的变化，术语需要持续更新和管理。</p>
-                                </div>
-                                <div class="solution-desc">
-                                    <h4>解决方案</h4>
-                                    <ul>
-                                        <li>建立本地术语治理委员会</li>
-                                        <li>定期同步最新的LOINC-RSNA放射学指南更新</li>
-                                        <li>开发自动化工具来监测和应用更新</li>
-                                        <li>参与LOINC和RSNA的社区讨论和反馈</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="figures" class="section">
-            <div class="container">
-                <h2 class="section-title">参考图表</h2>
-                <div class="section-content">
-                    <div class="figures-grid">
-                        <div class="figure-item">
-                            <figure>
-                                <img src="radlex_procedures.png" alt="RadLex放射学程序标准化流程图" class="figure-image">
-                                <figcaption>
-                                    <h3>RadLex放射学程序标准化流程图</h3>
-                                    <p>此图展示了放射学程序标准化的流程和组织结构，显示了如何将放射学检查的各个元素以标准化的方式组织起来。</p>
-                                </figcaption>
-                            </figure>
-                        </div>
-                        
-                        <div class="figure-item">
-                            <figure>
-                                <img src="radlex_playbook.png" alt="RadLex Playbook系列概览" class="figure-image">
-                                <figcaption>
-                                    <h3>RadLex Playbook系列概览</h3>
-                                    <p>这张图片展示了RSNA RadLex Playbook的系列概览，包括其在放射学术语标准化中的定位和应用场景。</p>
-                                </figcaption>
-                            </figure>
-                        </div>
-                        
-                        <div class="figure-item">
-                            <figure>
-                                <img src="imaging_workflow.png" alt="放射学AI成像工作流" class="figure-image">
-                                <figcaption>
-                                    <h3>放射学AI成像工作流</h3>
-                                    <p>此图展示了现代放射学AI辅助的成像工作流程，说明了标准化术语如何在整个流程中发挥作用，从图像获取、处理到结果解释的各个环节。</p>
-                                </figcaption>
-                            </figure>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>LOINC-RSNA放射学指南中文介绍</p>
-            <p>本资料仅供学习参考，内容基于LOINC与RSNA官方资料整理</p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
-    
-    <!-- 语法自检 -->
-    <script>
-        // 语法自检
-        try {
-            console.log("语法检查通过");
-        } catch (error) {
-            console.error("语法错误:", error.message);
-        }
-        
-        // 功能验证
-        console.assert(typeof document.querySelector === 'function', "querySelector功能可用");
-        console.assert(typeof window.addEventListener === 'function', "事件监听功能可用");
-    </script>
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast" id="header"><div class="wrap">
+<a href="https://bzh.rimagcloud.com/">返回医学影像标准化平台</a>
+<p class="eyebrow">医学影像术语 · 实施参考</p>
+<h1>LOINC/RSNA 影像检查术语</h1>
+<p class="sub">中文导读与院内映射指南。面向影像科、标准化和医院信息化团队，说明如何核对检查语义、查找术语代码，并记录院内映射依据。本站内容为独立中文导读，非官方译本。</p>
+<ul class="meta"><li>核对基线：LOINC 2.83</li><li>中国大陆中文术语最近更新：2.82</li><li>页面修订：2026-12-08</li></ul>
+</div></header>
+<nav class="nav" id="main-nav" aria-label="页内目录"><ul class="wrap" id="nav-menu">
+<li><a href="#overview">01 术语与用途</a></li><li><a href="#model">02 检查怎么定义</a></li><li><a href="#codes">03 核对代码</a></li><li><a href="#mapping">04 院内映射</a></li><li><a href="#applications">05 国内应用</a></li><li><a href="#maintenance">06 版本与来源</a></li>
+</ul></nav>
+<main class="wrap" id="main">
+<section id="overview" aria-labelledby="overview-title"><p class="k">01 / 术语与用途</p>
+<h2 id="overview-title">先分清术语、代码与实际检查</h2>
+<p>LOINC 用标准名称和代码标识医疗观察、测量及文档等内容。影像检查名称在不同医院可能写法不同；标准术语可帮助系统交换时说明检查是什么，也便于对照本地项目。</p>
+<div class="grid" id="concepts">
+<article class="card"><h3>LOINC</h3><p>由 Regenstrief Institute 维护，覆盖检验、临床观察及文档等，并包含影像条目。</p></article>
+<article class="card"><h3>RadLex</h3><p>RSNA 的放射学术语体系。RadLex Playbook 以检查项目命名为对象；历史资料中的 RPID 与 LOINC 代码属于不同的命名空间。</p></article>
+<article class="card"><h3>LOINC/RSNA Radiology Playbook</h3><p>双方维护的统一影像检查命名模型与相关术语资源。使用时从官方详情核对代码、语义、状态与适用场景。</p></article>
+</div>
+<p class="note" id="history">检查申请、报告类型和实际完成的一次检查是三个不同层次。是否在申请或结果中使用一个术语，要核对该码的用途及本地接口规则；一次影像检查实例则有自己的标识。</p>
+<p class="label" style="margin-top:.7rem">来源：<a href="https://loinc.org/start">LOINC 入门</a> · <a href="https://www.rsna.org/practice-tools/data-tools-and-standards/radlex-radiology-lexicon">RSNA RadLex / Playbook</a></p>
+</section>
+<section id="model" aria-labelledby="model-title"><p class="k">02 / 检查怎么定义</p>
+<h2 id="model-title">把名称拆成可核对的检查属性</h2>
+<p>LOINC 完整名称的六轴是成分、属性、时间、系统、尺度和方法。影像 Playbook 进一步拆解影像检查自身的属性。两套表达可以对照理解，不应把影像属性当成六轴的一一翻译。</p>
+<dl class="rule">
+<div><dt>模态与部位</dt><dd>分清 CT、MR、XR 等模态及子类；分开记录区域、成像焦点和侧别。例如，颈椎检查的区域标签可归在颈部，焦点仍是颈椎，不等于颈部软组织检查。</dd></div>
+<div><dt>投照位、体位与操作</dt><dd>分清几位、具体投照方向及患者动作，例如后前位（PA）和侧位。投照方向或体位中的“左/右”与被检查部位的左右侧不是一回事。</dd></div>
+<div><dt>对比剂、给入途径与时序</dt><dd>区分平扫、增强、平扫＋增强，及静脉等给入途径。未写对比剂不等于平扫；项目名称也不能替代具体给药剂量和期相记录。按项目需要再核对检查目的、引导方式或对象。</dd></div>
+</dl>
+<p class="note"><strong>读懂 <code>&amp;&amp;</code>：</strong>它用于跨属性按顺序配对，例如部位“胸部 <code>&amp;&amp;</code> 肋骨”与投照位“前后位 <code>&amp;&amp;</code> 斜位”分别成组，不表示同时拍摄，也不是“平扫＋增强”的符号。参见<a href="https://loinc.org/kb/radiology/loinc-rsna-radiology-playbook-user-guide">官方 Playbook 指南 §2.1、§4.2、§5</a>。</p>
+</section>
+<section id="codes" aria-labelledby="codes-title"><p class="k">03 / 核对代码</p>
+<h2 id="codes-title">五个可从官方详情复核的代码</h2>
+<p class="muted">以下以 LOINC 2.83 为核对基线。中文标题是本站释义，英文为 LOINC 长通用名；官方详情中的中国大陆中文术语是另一个字段。代码不包含院内开立、收费或互认资格。</p>
+<div class="grid">
+<article class="card"><div class="row"><a aria-label="查看 LOINC 30799-1 官方详情" href="https://loinc.org/30799-1"><code>30799-1</code></a><span class="badge">Active · 有效</span></div><h3>头颅 CT 平扫</h3><p class="en" lang="en">CT Head WO contrast</p><p><small><strong>CT · 头部 · 不使用对比剂</strong></small></p><p class="label">仅表示该术语明确不使用对比剂；泛称“头部 CT”不能据此认定为平扫。</p></article>
+<article class="card"><div class="row"><a aria-label="查看 LOINC 36134-5 官方详情" href="https://loinc.org/36134-5"><code>36134-5</code></a><span class="badge">Active · 有效</span></div><h3>腹部 MR 静脉增强</h3><p class="en" lang="en">MR Abdomen W contrast IV</p><p><small><strong>MR · 腹部 · 静脉给入对比剂</strong></small></p><p class="label">不要与“腹部 MR 平扫＋增强”或针对特定器官的检查条目直接等同。</p></article>
+<article class="card"><div class="row"><a aria-label="查看 LOINC 42272-5 官方详情" href="https://loinc.org/42272-5"><code>42272-5</code></a><span class="badge">Active · 有效</span></div><h3>胸部 X 线后前位＋侧位</h3><p class="en" lang="en">XR Chest PA and Lateral</p><p><small><strong>XR · 胸部 · 后前位（PA）与侧位</strong></small></p><p class="label">投照位组成明确；“两位”只说明数量。</p></article>
+<article class="card"><div class="row"><a aria-label="查看 LOINC 105138-2 官方详情" href="https://loinc.org/105138-2"><code>105138-2</code></a><span class="badge">Active · 有效</span></div><h3>胸主动脉及腹主动脉 MRA 静脉增强</h3><p class="en" lang="en">MRA Thoracic and abdominal aorta W contrast IV</p><p><small><strong>MRA · 胸主动脉和腹主动脉 · 静脉增强</strong></small></p><p class="label">这是针对主动脉的血管检查，不代表一般胸腹部 MRA 的全部语义。</p></article>
+<article class="card"><div class="row"><a aria-label="查看 LOINC 30612-6 官方详情" href="https://loinc.org/30612-6"><code>30612-6</code></a><span class="badge">Active · 有效</span></div><h3>肝脏 CT 平扫＋静脉增强</h3><p class="en" lang="en">CT Liver WO and W contrast IV</p><p><small><strong>CT · 肝脏 · 平扫和静脉增强</strong></small></p><p class="label">名称表达两部分，不据此推断动脉期、门静脉期等具体期相。</p></article>
+</div>
+</section>
+<section id="mapping" aria-labelledby="mapping-title"><p class="k">04 / 院内映射</p>
+<h2 id="mapping-title">同一个“两位”，为什么不一定是同一个码</h2>
+<p>教学样例：某院字典项只写“胸部 X 线两位”。先核对当前院内字典和批准执行的检查协议，再决定映射。下面不含真实医院目录或开单数据。</p>
+<ol class="flow" aria-label="院内映射四步" id="figures"><li class="step"><b>1. 保留原项</b>本地码、原名和目录版本</li><li class="step"><b>2. 核对协议</b>模态、部位、体位等证据</li><li class="step"><b>3. 判定关系</b>查目标码、语义和状态</li><li class="step"><b>4. 审核维护</b>人审留痕，版本更新后复核</li></ol>
+<dl class="rule" id="challenges">
+<div><dt>本地项目定义只承诺胸部两种投照位</dt><dd><a href="https://loinc.org/36643-5">36643-5 <span lang="en">XR Chest 2 Views</span></a> 可作为通用候选；不要赋予未声明的具体体位。</dd></div>
+<div><dt>批准的协议明确限定后前位＋侧位</dt><dd><a href="https://loinc.org/42272-5">42272-5 <span lang="en">XR Chest PA and Lateral</span></a> 可作为等同候选，仍须按本地流程审核。</dd></div>
+<div><dt>前后位＋侧位，或没有能确认体位的资料</dt><dd>前后位不是后前位，应排除 42272-5；本应有固定体位但协议查不到时，标记待核。一次历史检查的体位不能代替项目定义。</dd></div>
+</dl>
+<p class="note"><strong>建议留痕：</strong>本地码与目录版本、协议及证据、LOINC 代码与版本、从本地到目标的语义关系、审核人和日期。关系至少区分等同、目标较宽、目标较窄、确认无对应和待核；缺资料不要强配。<a href="https://loinc.org/kb/faq/mapping">LOINC 映射资源</a></p>
+</section>
+<section id="applications" aria-labelledby="applications-title"><p class="k">05 / 国内应用</p>
+<h2 id="applications-title">同一次检查中，不同编码各管什么</h2>
+<div class="grid two">
+<article class="card"><h3>一脉阳光标准项目码</h3><p>用于表达本平台标准目录中的检查项目定义；按实际启用的标准版本核对。</p></article>
+<article class="card"><h3>LOINC 代码</h3><p>用于标准术语表达及跨系统交换；应保存明确的映射方向、范围和版本。</p></article>
+<article class="card"><h3>医院可开立项目码</h3><p>以本院当前目录、适用场景和权限为准。术语相符不意味着医嘱系统已启用该项目。</p></article>
+<article class="card"><h3>医保价格项目码</h3><p>按当地适用的价格项目和计价条件执行。检查语义相符不能推出可按同一项目计价。</p></article>
+<article class="card"><h3>互认目录项</h3><p>按适用地区、机构和项目范围核对；还需符合相应质控与互认条件。</p></article>
+<article class="card"><h3>DICOM Study Instance UID</h3><p>标识一次影像研究实例，便于把影像与相关记录关联，不承担检查类型的标准命名。<a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part06/chapter_6.html">DICOM 数据元素登记表</a></p></article>
+</div>
+<p class="note"><strong>研究证据：</strong>RadMatch 单中心研究在成人腹盆部 CT、MR 项目中分别为 25/29 和 18/24 找到完整匹配。其前五候选经放射科医生审阅。这不是自动映射首选准确率，也不是本站或一脉阳光目录实测。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5788822/">查看原始论文</a></p>
+</section>
+<section id="maintenance" aria-labelledby="maintenance-title"><p class="k">06 / 版本与来源</p>
+<h2 id="maintenance-title">版本升级后，重新核对语义和状态</h2>
+<p>比较本站展示码和已用映射的名称、状态、关键属性及替代项。保留历史版本供追溯，确认影响后再更新，不把新版代码自动写回院内目录。</p>
+<div class="note"><h3>例：鼻窦 CT 的替代码没有保留冠状面</h3><p><a href="https://loinc.org/46300-0">46300-0 <span lang="en">Deprecated Sinuses CT coronal</span></a> 已弃用；官方 Map-To 指向 <a href="https://loinc.org/30588-8">30588-8 <span lang="en">CT Sinuses</span></a>。新码没有表达冠状面。迁移时应保留原码、原版本和冠状面信息；需要判断协议是否等同时，不能仅凭替代关系。<a href="https://loinc.org/kb/users-guide/loinc-database-structure/mapto-table-structure">官方 MapTo 说明</a></p></div>
+<h3 style="margin-top:1.1rem">查询、参考与勘误</h3>
+<ul class="source-list">
+<li><a href="https://loinc.org/get">官方查询与下载入口</a> · <a href="https://loinc.org/kb/users-guide">LOINC 用户指南</a> · <a href="https://loinc.org/kb/radiology/loinc-rsna-radiology-playbook-user-guide">LOINC/RSNA 影像 Playbook 指南</a></li>
+<li><a href="https://loinc.org/kb/loinc-release-notes">发布说明与版本</a> · <a href="https://loinc.org/translations/zh-CN">中国大陆中文术语来源</a> · <a href="https://loinc.org/kb/users-guide/editorial-policies-and-procedures/concept-persistence-and-term-deprecation">术语状态与弃用</a></li>
+<li>2026-12-08：更正五个代码示例，增补院内映射与版本迁移。发现问题时，可通过<a href="https://bzh.rimagcloud.com/">医学影像标准化平台</a>所列联系方式反馈，请附页面段落、代码、版本与依据。</li>
+</ul>
+<h3 id="license">来源与使用许可</h3>
+<p class="notice" lang="en">This material contains content from LOINC (<a href="https://loinc.org/">http://loinc.org</a>). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at <a href="https://loinc.org/license">http://loinc.org/license</a>. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.</p>
+<p class="notice">Playbook 包含 RSNA 的 RadLex 内容，参见 <a href="https://www.rsna.org/practice-tools/data-tools-and-standards/radlex-radiology-lexicon">RSNA RadLex 资源及许可入口</a>。本站流程图解和中文病例示例为教学说明，不能替代医院批准的目录、检查协议或临床判断。</p>
+</section>
+</main>
+<footer class="back"><div class="wrap"><p>LOINC/RSNA 影像检查术语 · 中文导读与院内映射指南</p><p><a href="#header">返回页首</a> · <a href="#license">使用许可</a> · <a href="https://bzh.rimagcloud.com/">医学影像标准化平台</a></p></div></footer>
 </body>
 </html>
